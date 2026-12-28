@@ -22,14 +22,17 @@ jobs:
             runner: ubuntu-latest
             image: termux/termux-docker:x86_64
           - arch: aarch64
-            runner: ubuntu-26.04-arm
+            runner: ubuntu-latest
             image: termux/termux-docker:aarch64
           - arch: armv7
-            runner: ubuntu-26.04-arm
+            runner: ubuntu-latest
             image: termux/termux-docker:arm
     runs-on: ${{ matrix.runner }}
 
     steps:
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
 
       - name: Start Termux container
         run: |
