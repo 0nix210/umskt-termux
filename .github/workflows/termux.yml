@@ -28,16 +28,18 @@ jobs:
             runner: ubuntu-latest
             image: termux/termux-docker:arm
     runs-on: ${{ matrix.runner }}
-
+    
     steps:
-
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
+        with:
+          platforms: all
 
       - name: Start Termux container
         run: |
           docker run -d --name termux \
             -w /data/data/com.termux/files/home \
+            --security-opt seccomp=unconfined \
             ${{ matrix.image }} sleep infinity
           docker start termux
           docker exec -u system termux bash -c 'apt update && apt upgrade -y && apt install -y build-essential cmake git openssl zlib zip'
